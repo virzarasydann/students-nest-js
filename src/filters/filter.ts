@@ -10,9 +10,12 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const status = exception instanceof HttpException
       ? exception.getStatus()
       : HttpStatus.INTERNAL_SERVER_ERROR;
-    const message = exception instanceof HttpException
+    const exceptionResponse = exception instanceof HttpException
       ? exception.getResponse()
       : 'Internal server error';
+    const message = typeof exceptionResponse === 'string'
+      ? exceptionResponse
+      : (exceptionResponse as { message?: string | string[] }).message ?? 'Internal server error';
     response.status(status).json({
       statusCode: status,
       message,
