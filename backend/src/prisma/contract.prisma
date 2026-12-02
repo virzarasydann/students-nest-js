@@ -1,0 +1,13 @@
+// use prisma-8
+
+model Student {
+    id Uuid @id @default(sql`gen_random_uuid()`)
+    name String 
+    email String
+    major String
+    createdAt DateTime @default(now()) @map("created_at")
+    updatedAt DateTime @default(now()) @onUpdate(now())  @map("updated_at")
+
+
+    @@map("students")
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Daftar Students</title>
+</head>
+<body>
+  <h1>Daftar Students</h1>
+  <ul id="list"></ul>
+  <p id="error"></p>
+
+  <script>
+    const API = 'http://localhost:3000/students';
+
+    async function loadStudents() {
+      try {
+        const res = await fetch(API);
+        const students = await res.json();
+        const list = document.getElementById('list');
+        list.innerHTML = '';
+        students.forEach((s) => {
+          const li = document.createElement('li');
+          li.textContent = `${s.name} - ${s.email} - ${s.major} `;
+
+          const btn = document.createElement('button');
+          btn.textContent = 'Hapus';
+          btn.onclick = async () => {
+            await fetch(`${API}/${s.id}`, { method: 'DELETE' });
+            loadStudents();
+          };
+
+          li.appendChild(btn);
+          list.appendChild(li);
+        });
+      } catch (e) {
+        document.getElementById('error').textContent = 'Gagal memuat: ' + e.message;
+      }
+    }
+
+    loadStudents();
+  </script>
+</body>
+</html>
