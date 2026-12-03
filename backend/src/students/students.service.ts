@@ -7,13 +7,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 export class StudentsService {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
-  create(createStudentDto: CreateStudentDto) {
-    return this.prisma.db.orm.public.Student.create({
-      name: createStudentDto.name,
-      email: createStudentDto.email,
-      major: createStudentDto.major,
-    });
-  }
+  
 
   findAll() {
     return this.prisma.db.orm.public.Student.all();

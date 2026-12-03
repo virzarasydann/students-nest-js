@@ -17,5 +17,8 @@ export class CreateStudentDto {
  email: string;
 
  @IsString()
- major: string;
+    major: string;
+
+@IsString()
+    passwordHash: string;
 }

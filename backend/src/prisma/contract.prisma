@@ -7,7 +7,7 @@ model Student {
     major String
     createdAt DateTime @default(now()) @map("created_at")
     updatedAt DateTime @default(now()) @onUpdate(now())  @map("updated_at")
-
+    password String? 
 
     @@map("students")
 }
