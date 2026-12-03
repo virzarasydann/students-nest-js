@@ -1,4 +1,4 @@
-import { TokenService } from '@nestjs/authentication';
+import { RefreshTokenError, TokenService } from '@nestjs/authentication';
 import { UnauthorizedException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { describe, expect, it, beforeEach, vi, type Mock } from 'vitest';
@@ -12,12 +12,12 @@ const tokenPair = { accessToken: 'access', refreshToken: 'refresh', expiresIn: 9
 describe('AuthService', () => {
   let service: AuthService;
   let credentials: { verify: Mock };
-  let tokens: { issue: Mock };
+  let tokens: { issue: Mock; refresh: Mock; revoke: Mock; revokeAll: Mock };
   let students: { create: Mock };
 
   beforeEach(async () => {
     credentials = { verify: vi.fn() };
-    tokens = { issue: vi.fn() };
+    tokens = { issue: vi.fn(), refresh: vi.fn(), revoke: vi.fn(), revokeAll: vi.fn() };
     students = { create: vi.fn() };
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -45,6 +45,29 @@ describe('AuthService', () => {
   it('login rejects invalid credentials', async () => {
     credentials.verify.mockResolvedValue(null);
     await expect(service.login({ email: 'a@b.c', password: 'wrong' })).rejects.toThrow(UnauthorizedException);
+  });
+
+  it('refresh returns a new token pair for a valid refresh token', async () => {
+    tokens.refresh.mockResolvedValue(tokenPair);
+    await expect(service.refresh('refresh')).resolves.toEqual(tokenPair);
+    expect(tokens.refresh).toHaveBeenCalledWith('refresh');
+  });
+
+  it('refresh rejects an invalid refresh token with 401', async () => {
+    tokens.refresh.mockRejectedValue(new RefreshTokenError('invalid'));
+    await expect(service.refresh('sampah')).rejects.toThrow(UnauthorizedException);
+  });
+
+  it('logout with a refresh token revokes only that family', async () => {
+    tokens.revoke.mockResolvedValue(true);
+    await expect(service.logout('1', 'refresh')).resolves.toEqual({ message: 'Logout berhasil' });
+    expect(tokens.revoke).toHaveBeenCalledWith('refresh');
+    expect(tokens.revokeAll).not.toHaveBeenCalled();
+  });
+
+  it('logout without a refresh token revokes all sessions of the user', async () => {
+    await expect(service.logout('1')).resolves.toEqual({ message: 'Logout berhasil' });
+    expect(tokens.revokeAll).toHaveBeenCalledWith('1');
   });
 
   it('register creates a student through StudentsService', async () => {
