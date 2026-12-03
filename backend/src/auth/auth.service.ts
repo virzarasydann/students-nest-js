@@ -1,21 +1,27 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { TokenService } from '@nestjs/authentication';
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { CreateStudentDto } from '../students/dto/create-student.dto.js';
-import { PrismaService } from '../prisma/prisma.service.js';
+import { StudentsService } from '../students/students.service.js';
+import { CredentialsService } from './credentials.service.js';
+import { LoginDto } from './dto/login.dto.js';
 
 @Injectable()
 export class AuthService {
-    constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
-    login(dto: CreateStudentDto) {
-        
-    }
+  constructor(
+    @Inject(CredentialsService) private readonly credentialsService: CredentialsService,
+    @Inject(TokenService) private readonly tokenService: TokenService,
+    @Inject(StudentsService) private readonly studentsService: StudentsService,
+  ) {}
 
-
-    register(createStudentDto: CreateStudentDto) {
-      return this.prisma.db.orm.public.Student.create({
-        name: createStudentDto.name,
-        email: createStudentDto.email,
-          major: createStudentDto.major,
-        password: createStudentDto.passwordHash
-      });
+  async login(dto: LoginDto) {
+    const user = await this.credentialsService.verify(dto.email, dto.password);
+    if (!user) {
+      throw new UnauthorizedException('Email atau password salah');
     }
+    return this.tokenService.issue(user.id, { method: 'password' });
+  }
+
+  register(dto: CreateStudentDto) {
+    return this.studentsService.create(dto);
+  }
 }

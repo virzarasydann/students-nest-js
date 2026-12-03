@@ -2,11 +2,11 @@ import { AuthenticationRegistry, JwtBearerProvider, type JwtClaims } from '@nest
 import { Inject, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 
-type User = {
+export type User = {
   id: string;
   email: string;
   name: string;
-  id_role: string;
+  major: string;
 };
 
 @Injectable()
@@ -15,7 +15,7 @@ export class JwtAuth extends JwtBearerProvider<User> {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(AuthenticationRegistry) registry: AuthenticationRegistry,
   ) {
-    super({ realm: 'my-api' });
+    super({ realm: 'students-api' });
     registry.registerProvider(this);
   }
 
@@ -28,9 +28,9 @@ export class JwtAuth extends JwtBearerProvider<User> {
   }
 }
 
-const toUser = (row: any): User => ({
+export const toUser = (row: any): User => ({
   id: row.id,
   email: row.email,
   name: row.name,
-  id_role: row.id_role,
+  major: row.major,
 });
