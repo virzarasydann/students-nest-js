@@ -1,9 +1,8 @@
 
 export class Student {
-
-
     id: string;
     name: string;
     email: string;
     major: string;
+    role: string;
 }

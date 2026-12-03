@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'4d8e46c62a42e0cecbfd45fa66902e601c41182751ca936a008679b3b5f935d7'>;
+  StorageHashBase<'5c7d5647827079eb45837b17ba6740c15a9abaedfddb1fa2c5243372a90c4779'>;
 export type ExecutionHash =
   ExecutionHashBase<'f3752bc70570bbfa8cee68853466cdabb8cdfe1b910509e01fe4d7e757f9ff7b'>;
 export type ProfileHash =
@@ -311,6 +311,7 @@ export namespace Models {
     major: FieldOutputTypes['public']['Student']['major'];
     name: FieldOutputTypes['public']['Student']['name'];
     password: FieldOutputTypes['public']['Student']['password'];
+    role: FieldOutputTypes['public']['Student']['role'];
     updatedAt: FieldOutputTypes['public']['Student']['updatedAt'];
     readonly [RelationKeys]?: never;
   };
@@ -384,6 +385,16 @@ type ContractBase = Omit<
                   readonly nullable: true;
                   readonly many: false;
                 };
+                readonly role: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'student'>;
+                  };
+                  readonly many: false;
+                };
                 readonly updated_at: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
@@ -445,6 +456,10 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly role: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly updatedAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -465,6 +480,7 @@ type ContractBase = Omit<
                 readonly major: { readonly column: 'major' };
                 readonly name: { readonly column: 'name' };
                 readonly password: { readonly column: 'password' };
+                readonly role: { readonly column: 'role' };
                 readonly updatedAt: { readonly column: 'updated_at' };
               };
             };

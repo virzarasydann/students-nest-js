@@ -60,6 +60,13 @@
                   "kind": "scalar"
                 }
               },
+              "role": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "updatedAt": {
                 "nullable": false,
                 "type": {
@@ -91,6 +98,9 @@
                 },
                 "password": {
                   "column": "password"
+                },
+                "role": {
+                  "column": "role"
                 },
                 "updatedAt": {
                   "column": "updated_at"
@@ -152,6 +162,15 @@
                   "dataType": "pg/text",
                   "nullable": true
                 },
+                "role": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "student"
+                  },
+                  "nullable": false
+                },
                 "updated_at": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -180,7 +199,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "4d8e46c62a42e0cecbfd45fa66902e601c41182751ca936a008679b3b5f935d7"
+    "storageHash": "5c7d5647827079eb45837b17ba6740c15a9abaedfddb1fa2c5243372a90c4779"
   },
   "execution": {
     "executionHash": "f3752bc70570bbfa8cee68853466cdabb8cdfe1b910509e01fe4d7e757f9ff7b",

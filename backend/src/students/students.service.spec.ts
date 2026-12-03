@@ -6,7 +6,7 @@ import { StudentsService } from './students.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 const row = { id: '1', name: 'Ana', email: 'a@b.c', major: 'RPL', password: 'hashed' };
-const safe = { id: '1', name: 'Ana', email: 'a@b.c', major: 'RPL' };
+const safe = { id: '1', name: 'Ana', email: 'a@b.c', major: 'RPL', role: 'student' };
 
 describe('StudentsService', () => {
   let service: StudentsService;

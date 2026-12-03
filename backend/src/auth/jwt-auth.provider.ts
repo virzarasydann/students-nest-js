@@ -2,11 +2,14 @@ import { AuthenticationRegistry, JwtBearerProvider, type JwtClaims } from '@nest
 import { Inject, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 
+export type Role = 'student' | 'admin';
+
 export type User = {
   id: string;
   email: string;
   name: string;
   major: string;
+  role: Role;
 };
 
 @Injectable()
@@ -33,4 +36,6 @@ export const toUser = (row: any): User => ({
   email: row.email,
   name: row.name,
   major: row.major,
+  // Kolom role di model Student (bukan model baru). Baris lama tanpa role = student.
+  role: row.role ?? 'student',
 });

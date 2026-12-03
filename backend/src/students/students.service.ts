@@ -9,6 +9,7 @@ type SafeStudent = {
   email: string;
   name: string;
   major: string;
+  role: string;
 };
 
 @Injectable()
@@ -68,4 +69,5 @@ const toSafeStudent = (row: any): SafeStudent => ({
   email: row.email,
   name: row.name,
   major: row.major,
+  role: row.role ?? 'student',
 });

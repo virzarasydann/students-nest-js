@@ -16,6 +16,11 @@ import { AuthModule } from './auth/auth.module.js';
           audience: 'students-app',
           ttl: '15m',
         },
+        // Satu refresh token hidup 7 hari (default library: 30 hari).
+        // Keluarga token hasil rotasi tetap dibatasi absoluteTtl bawaan (90 hari).
+        refreshToken: {
+          ttl: '7d',
+        },
       }),
     }),
     StudentsModule,
