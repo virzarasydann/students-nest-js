@@ -16,11 +16,15 @@ export class StudentsController {
     return this.studentsService.create(createStudentDto);
   }
 
+  @Roles('admin')
+  @UseGuards(RolesGuard)
   @Get()
   findAll() {
     return this.studentsService.findAll();
   }
 
+  @Roles('admin')
+  @UseGuards(RolesGuard)
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.studentsService.findOne(id);
